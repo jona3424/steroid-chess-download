@@ -64,13 +64,20 @@ dl > div { display: grid; grid-template-columns: 1fr 2fr; gap: 4px 24px; padding
 dt { font-weight: 700; }
 dd { color: var(--tisi); }
 
-.uputstva { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-article { display: flex; flex-direction: column; align-items: flex-start; padding: 32px; border-radius: 16px; background: var(--ploca); }
-ol { padding-left: 1.3em; }
-li + li { margin-top: 10px; }
-li::marker { color: var(--zlatna); font-weight: 700; }
-article p { margin-block: 20px 28px; color: var(--tisi); }
-article .dugme { margin-top: auto; }
+/* Kao list za zapis partije: potezi u istim redovima, linije idu preko cijelog lista. */
+.zapis { --mastilo: #2a2118; --blijedo: #6a5a45; --crta: #c9b996; display: grid; grid-template-columns: 1fr 1fr; background: #e8dcc0; color: var(--mastilo); border-radius: 4px; }
+article { display: grid; grid-row: span 6; grid-template-rows: subgrid; padding-block: 24px 20px; }
+article > :not(ol), li { padding-inline: 32px; }
+article + article { border-left: 1px solid var(--crta); }
+.zapis h3 { margin: 0; }
+.fajl { padding-block: 4px 20px; }
+.zapis a { color: var(--mastilo); }
+.zapis a:hover { color: #7a4a00; }
+.zapis :focus-visible { outline-color: var(--mastilo); }
+ol { display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 0; list-style: none; counter-reset: potez; }
+li { display: grid; grid-template-columns: 32px 1fr; padding-block: 16px; border-top: 1px solid var(--crta); counter-increment: potez; }
+li::before { content: counter(potez) "."; color: var(--blijedo); }
+.treba { padding-top: 16px; border-top: 2px solid var(--mastilo); font-size: 15px; color: var(--blijedo); }
 .provjera { max-width: 75ch; margin-top: 24px; color: var(--tisi); }
 
 footer { margin-top: 88px; padding-bottom: 40px; font-size: 15px; color: var(--tisi); }
@@ -89,8 +96,10 @@ footer p { padding-top: 24px; border-top: 1px solid var(--linija); }
 @media (max-width: 700px) {
   .uvod p { font-size: 18px; }
   .dugme { width: 100%; }
-  .galerija, .uputstva, dl > div { grid-template-columns: 1fr; }
-  article { padding: 24px 20px; }
+  .galerija, .zapis, dl > div { grid-template-columns: 1fr; }
+  article { padding-block: 20px 16px; }
+  article > :not(ol), li { padding-inline: 20px; }
+  article + article { border-left: 0; border-top: 8px solid var(--pozadina); }
 }
 @media (max-width: 380px) { .ime img { display: none; } nav { gap: 0; } nav a { padding-inline: 6px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
