@@ -1,10 +1,10 @@
 # Steroid Chess
 
-Sajt i paketi za preuzimanje igre: https://jona3424.github.io/steroid-chess-download/
+Website and downloads for the game: https://jona3424.github.io/steroid-chess-download/
 
-Kod igre nije u ovom repou.
+The source code of the game is not in this repository.
 
-## Nova verzija
+## New version
 
-1. Napravi izdanje sa fajlovima koji se zovu tačno `SteroidChess-Windows.zip` i `SteroidChess-Android.apk`. Dugmad na sajtu uvijek vode na posljednje izdanje.
-2. U `index.html` promijeni broj verzije i veličine.
+1. Make a release with files named exactly `SteroidChess-Windows.zip` and `SteroidChess-Android.apk`. The buttons on the site always lead to the latest release.
+2. Change the version number and sizes in `index.html`.
