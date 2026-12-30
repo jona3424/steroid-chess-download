@@ -5,7 +5,6 @@
 :root {
   color-scheme: dark;
   --pozadina: #0e1420;
-  --ploca: #172031;
   --linija: #2a3447;
   --tekst: #f3ead8;
   --tisi: #b9bfcb;
@@ -25,7 +24,6 @@ a:hover { color: var(--tekst); }
 h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
 h1 { font-size: clamp(38px, 5vw, 64px); letter-spacing: -0.02em; }
 h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.01em; margin-bottom: 32px; }
-h3 { font-size: 24px; margin-bottom: 16px; }
 
 .zaglavlje { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
 .zaglavlje a { color: var(--tekst); text-decoration: none; }
@@ -52,7 +50,7 @@ nav a { padding: 10px 8px; font-size: 16px; }
 .glavno { border-color: var(--zlatna); background: var(--zlatna); color: #1d1605; }
 .glavno:hover { background: #ffe7b0; color: #1d1605; }
 
-#screenshots, .nacini, #install { padding-top: clamp(72px, 9vw, 120px); }
+#screenshots, .nacini, #install, #requirements { padding-top: clamp(72px, 9vw, 120px); }
 .galerija { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
 .velika { grid-column: 1 / -1; }
 .galerija a { display: block; border-radius: 12px; }
@@ -60,25 +58,19 @@ nav a { padding: 10px 8px; font-size: 16px; }
 .galerija a:hover img { opacity: .88; }
 figcaption { margin-top: 10px; font-size: 16px; color: var(--tisi); }
 
-dl > div { display: grid; grid-template-columns: 1fr 2fr; gap: 4px 24px; padding-block: 18px; border-top: 1px solid var(--linija); }
-dt { font-weight: 700; }
-dd { color: var(--tisi); }
+.nacini dl > div { display: grid; grid-template-columns: 1fr 2fr; gap: 4px 24px; padding-block: 18px; border-top: 1px solid var(--linija); }
+.nacini dt { font-weight: 700; }
+.nacini dd { color: var(--tisi); }
 
-/* Kao list za zapis partije: potezi u istim redovima, linije idu preko cijelog lista. */
-.zapis { --mastilo: #2a2118; --blijedo: #6a5a45; --crta: #c9b996; display: grid; grid-template-columns: 1fr 1fr; background: #e8dcc0; color: var(--mastilo); border-radius: 4px; }
-article { display: grid; grid-row: span 6; grid-template-rows: subgrid; padding-block: 24px 20px; }
-article > :not(ol), li { padding-inline: 32px; }
-article + article { border-left: 1px solid var(--crta); }
-.zapis h3 { margin: 0; }
-.fajl { padding-block: 4px 20px; }
-.zapis a { color: var(--mastilo); }
-.zapis a:hover { color: #7a4a00; }
-.zapis :focus-visible { outline-color: var(--mastilo); }
-ol { display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 0; list-style: none; counter-reset: potez; }
-li { display: grid; grid-template-columns: 32px 1fr; padding-block: 16px; border-top: 1px solid var(--crta); counter-increment: potez; }
-li::before { content: counter(potez) "."; color: var(--blijedo); }
-.treba { padding-top: 16px; border-top: 2px solid var(--mastilo); font-size: 15px; color: var(--blijedo); }
-.provjera { max-width: 75ch; margin-top: 24px; color: var(--tisi); }
+.dvije { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; }
+.dvije p { max-width: 54ch; color: var(--tisi); }
+.dvije h3 { font-size: 20px; margin-bottom: 8px; }
+.zahtjevi { padding-top: 24px; border-top: 1px solid var(--linija); }
+.zahtjevi dl { display: grid; grid-template-columns: 104px 1fr; gap: 8px 16px; font-size: 16px; }
+.zahtjevi dt { font-weight: 400; color: var(--tisi); }
+.zahtjevi dd { color: var(--tekst); }
+.napomena { margin-top: 24px; font-size: 16px; color: var(--tisi); }
+.napomena + .napomena { margin-top: 4px; }
 
 footer { margin-top: 88px; padding-bottom: 40px; font-size: 15px; color: var(--tisi); }
 footer p { padding-top: 24px; border-top: 1px solid var(--linija); }
@@ -96,10 +88,7 @@ footer p { padding-top: 24px; border-top: 1px solid var(--linija); }
 @media (max-width: 700px) {
   .uvod p { font-size: 18px; }
   .dugme { width: 100%; }
-  .galerija, .zapis, dl > div { grid-template-columns: 1fr; }
-  article { padding-block: 20px 16px; }
-  article > :not(ol), li { padding-inline: 20px; }
-  article + article { border-left: 0; border-top: 8px solid var(--pozadina); }
+  .galerija, .dvije, .nacini dl > div { grid-template-columns: 1fr; }
 }
 @media (max-width: 380px) { .ime img { display: none; } nav { gap: 0; } nav a { padding-inline: 6px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
