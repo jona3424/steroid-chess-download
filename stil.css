@@ -52,7 +52,8 @@ nav a { padding: 10px 8px; font-size: 16px; }
 
 #screenshots, .nacini, #install, #requirements { padding-top: clamp(72px, 9vw, 120px); }
 .galerija { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
-.velika { grid-column: 1 / -1; }
+.velika, .galerija h3 { grid-column: 1 / -1; }
+.galerija h3 { margin-top: 24px; font-size: 24px; }
 .galerija a { display: block; border-radius: 12px; }
 .galerija img { width: 100%; border-radius: 12px; transition: opacity .15s; }
 .galerija a:hover img { opacity: .88; }
